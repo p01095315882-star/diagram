@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한국형 도형심리상담사 2급 자격 마스터 & 디지털 진단 시스템</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'sans-serif'],
+                    },
+                    colors: {
+                        shapeCircle: '#EF4444',   // 동그라미 - 감성/관계
+                        shapeTriangle: '#F59E0B', // 세모 - 주도/목표
+                        shapeSquare: '#10B981',   // 네모 - 원칙/안정
+                        shapeSpiral: '#6366F1',   // 에스 - 창의/변화
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Pretendard', sans-serif; background-color: #f8fafc; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .shape-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .shape-btn:hover {
+            transform: translateY(-2px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <header class="bg-indigo-900 text-white shadow-md sticky top-0 z-50 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-400 via-rose-500 to-indigo-500 flex items-center justify-center font-bold text-lg shadow-inner">
+                    <i class="fa-solid fa-shapes text-white"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg leading-tight">한국형 도형심리상담사 2급</h1>
+                    <p class="text-xs text-indigo-200">자격 수련 & 실전 디지털 심리진단 플랫폼</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-2">
+                <span class="text-xs bg-indigo-800 text-indigo-200 px-3 py-1.5 rounded-full border border-indigo-700 hidden sm:inline-block">
+                    <i class="fa-solid fa-award text-amber-400 mr-1"></i> 2급 자격과정 전용
+                </span>
+                <button onclick="exportFullReport()" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold text-xs px-3 py-1.5 rounded-lg transition shadow">
+                    <i class="fa-solid fa-file-export mr-1"></i> 리포트 출력
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- NAVIGATION SIDEBAR -->
+        <aside class="lg:col-span-3 no-print">
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 sticky top-22">
+                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">메뉴 및 수련 모듈</p>
+                <nav class="space-y-1">
+                    <button onclick="switchTab('tab-diagnosis')" id="btn-tab-diagnosis" class="nav-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl font-medium text-sm transition bg-indigo-50 text-indigo-700 font-semibold">
+                        <i class="fa-solid fa-palette w-5 text-center text-indigo-600"></i>
+                        <span>도형 실무 진단기</span>
+                    </button>
+                    <button onclick="switchTab('tab-theory')" id="btn-tab-theory" class="nav-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl font-medium text-sm transition text-slate-600 hover:bg-slate-50">
+                        <i class="fa-solid fa-book-open w-5 text-center text-amber-500"></i>
+                        <span>2급 핵심 이론 학습관</span>
+                    </button>
+                    <button onclick="switchTab('tab-quiz')" id="btn-tab-quiz" class="nav-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl font-medium text-sm transition text-slate-600 hover:bg-slate-50">
+                        <i class="fa-solid fa-pen-to-square w-5 text-center text-emerald-500"></i>
+                        <span>자격시험 모의고사 (2급)</span>
+                    </button>
+                    <button onclick="switchTab('tab-cards')" id="btn-tab-cards" class="nav-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl font-medium text-sm transition text-slate-600 hover:bg-slate-50">
+                        <i class="fa-solid fa-clone w-5 text-center text-rose-500"></i>
+                        <span>핵심용어 암기 카테고리</span>
+                    </button>
+                    <button onclick="switchTab('tab-cases')" id="btn-tab-cases" class="nav-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl font-medium text-sm transition text-slate-600 hover:bg-slate-50">
+                        <i class="fa-solid fa-user-doctor w-5 text-center text-indigo-500"></i>
+                        <span>실전 임상 사례 연구</span>
+                    </button>
+                    <button onclick="switchTab('tab-ai')" id="btn-tab-ai" class="nav-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl font-medium text-sm transition text-slate-600 hover:bg-slate-50">
+                        <i class="fa-solid fa-robot w-5 text-center text-purple-500"></i>
+                        <span>AI 도형심리 수련 조교</span>
+                    </button>
+                </nav>
+
+                <!-- QUICK SUMMARY CARD -->
+                <div class="mt-6 pt-4 border-t border-slate-100 px-2">
+                    <h4 class="text-xs font-bold text-slate-700 mb-2">4대 기본 도형 요약</h4>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div class="p-2 rounded-lg bg-rose-50 border border-rose-100 flex items-center space-x-1.5">
+                            <i class="fa-regular fa-circle text-rose-500 font-bold"></i>
+                            <span class="text-rose-900 font-medium">○ 감성/관계</span>
+                        </div>
+                        <div class="p-2 rounded-lg bg-amber-50 border border-amber-100 flex items-center space-x-1.5">
+                            <i class="fa-solid fa-play -rotate-90 text-amber-500 font-bold"></i>
+                            <span class="text-amber-900 font-medium">△ 주도/목표</span>
+                        </div>
+                        <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center space-x-1.5">
+                            <i class="fa-regular fa-square text-emerald-500 font-bold"></i>
+                            <span class="text-emerald-900 font-medium">□ 원칙/안정</span>
+                        </div>
+                        <div class="p-2 rounded-lg bg-indigo-50 border border-indigo-100 flex items-center space-x-1.5">
+                            <i class="fa-solid fa-wave-square text-indigo-500 font-bold"></i>
+                            <span class="text-indigo-900 font-medium">S 창의/변화</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN WORKSPACE CONTENT -->
+        <main class="lg:col-span-9 space-y-6">
+
+            <!-- TAB 1: DIAGNOSIS TOOL -->
+            <section id="tab-diagnosis" class="tab-content block space-y-6">
+                <!-- Banner -->
+                <div class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-slate-900 rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
+                    <div class="absolute right-0 top-0 opacity-10 transform translate-x-8 -translate-y-8 pointer-events-none">
+                        <i class="fa-solid fa-shapes text-9xl"></i>
+                    </div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-400 text-slate-900 mb-2">실습 모듈 1</span>
+                    <h2 class="text-xl sm:text-2xl font-bold mb-1">도형심리검사 디지털 작성 & 종합 분석기</h2>
+                    <p class="text-sm text-indigo-200">내담자의 선호 도형 순서와 OMR 용지상 배치/특수형태를 입력하여 즉시 2급 기준 임상 해석 결과를 산출합니다.</p>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+                    <!-- INPUT PANEL -->
+                    <div class="xl:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+                        <h3 class="font-bold text-slate-800 text-base flex items-center">
+                            <i class="fa-solid fa-sliders text-indigo-600 mr-2"></i> 검사 데이터 입력
+                        </h3>
+
+                        <!-- 1. Preference Order -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">
+                                1. 도형 선호 순위 선택 (1순위 ~ 4순위)
+                            </label>
+                            <p class="text-[11px] text-slate-500 mb-2">가장 끌리는 도형부터 순서대로 클릭하세요.</p>
+                            
+                            <div class="grid grid-cols-4 gap-2 mb-2">
+                                <button onclick="selectShapePreference('CIRCLE')" id="shape-btn-CIRCLE" class="shape-btn p-3 rounded-xl border border-slate-200 bg-slate-50 flex flex-col items-center hover:bg-rose-50 hover:border-rose-300">
+                                    <i class="fa-regular fa-circle text-2xl text-rose-500 mb-1"></i>
+                                    <span class="text-xs font-bold text-slate-700">동그라미</span>
+                                    <span id="rank-badge-CIRCLE" class="text-[10px] bg-slate-200 text-slate-600 px-1.5 py-0.5 rounded-full mt-1">미선택</span>
+                                </button>
+                                <button onclick="selectShapePreference('TRIANGLE')" id="shape-btn-TRIANGLE" class="shape-btn p-3 rounded-xl border border-slate-200 bg-slate-50 flex flex-col items-center hover:bg-amber-50 hover:border-amber-300">
+                                    <i class="fa-solid fa-play -rotate-90 text-2xl text-amber-500 mb-1"></i>
+                                    <span class="text-xs font-bold text-slate-700">세모</span>
+                                    <span id="rank-badge-TRIANGLE" class="text-[10px] bg-slate-200 text-slate-600 px-1.5 py-0.5 rounded-full mt-1">미선택</span>
+                                </button>
+                                <button onclick="selectShapePreference('SQUARE')" id="shape-btn-SQUARE" class="shape-btn p-3 rounded-xl border border-slate-200 bg-slate-50 flex flex-col items-center hover:bg-emerald-50 hover:border-emerald-300">
+                                    <i class="fa-regular fa-square text-2xl text-emerald-500 mb-1"></i>
+                                    <span class="text-xs font-bold text-slate-700">네모</span>
+                                    <span id="rank-badge-SQUARE" class="text-[10px] bg-slate-200 text-slate-600 px-1.5 py-0.5 rounded-full mt-1">미선택</span>
+                                </button>
+                                <button onclick="selectShapePreference('SPIRAL')" id="shape-btn-SPIRAL" class="shape-btn p-3 rounded-xl border border-slate-200 bg-slate-50 flex flex-col items-center hover:bg-indigo-50 hover:border-indigo-300">
+                                    <i class="fa-solid fa-wave-square text-2xl text-indigo-500 mb-1"></i>
+                                    <span class="text-xs font-bold text-slate-700">에스(S)</span>
+                                    <span id="rank-badge-SPIRAL" class="text-[10px] bg-slate-200 text-slate-600 px-1.5 py-0.5 rounded-full mt-1">미선택</span>
+                                </button>
+                            </div>
+                            <button onclick="resetShapePreferences()" class="text-xs text-indigo-600 hover:underline font-medium">
+                                <i class="fa-solid fa-rotate-left mr-1"></i> 순이 재설정
+                            </button>
+                        </div>
+
+                        <hr class="border-slate-100">
+
+                        <!-- 2. Primary Shape Placement & Canvas Setup -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">
+                                2. 주 도형(1순위) 용지 배치 위치
+                            </label>
+                            <select id="select-quadrant" onchange="updateCanvasAndAnalyze()" class="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                                <option value="CENTER">중앙 (정상/안정감/자아집중)</option>
+                                <option value="TOP_LEFT">1분면 (좌측 상단 - 과거/원초적 원인/가족)</option>
+                                <option value="TOP_RIGHT">2분면 (우측 상단 - 미래/목표/지향성)</option>
+                                <option value="BOTTOM_LEFT">3분면 (좌측 하단 - 현실적 불안/무의식/열등감)</option>
+                                <option value="BOTTOM_RIGHT">4분면 (우측 하단 - 현실적 목표/물질/성취)</option>
+                            </select>
+                        </div>
+
+                        <!-- 3. Size & Special Patterns -->
+                        <div class="space-y-3">
+                            <label class="block text-xs font-bold text-slate-700">
+                                3. 도형 형태 및 특수기호 조건
+                            </label>
+                            
+                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                <div>
+                                    <span class="text-[11px] text-slate-500 block mb-1">주 도형 크기</span>
+                                    <select id="select-shape-size" onchange="updateCanvasAndAnalyze()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg">
+                                        <option value="NORMAL">보통 (적정 크기)</option>
+                                        <option value="LARGE">매우 큼 (자아팽창/과시/에너지 과다)</option>
+                                        <option value="SMALL">매우 작음 (위축/불안/에너지 소모)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] text-slate-500 block mb-1">도형 중복 횟수</span>
+                                    <select id="select-repeat" onchange="updateCanvasAndAnalyze()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg">
+                                        <option value="1">1개 (기본)</option>
+                                        <option value="2">2~3개 (강조/몰입)</option>
+                                        <option value="MANY">4개 이상 중복 (집착/스트레스/번아웃)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="space-y-1.5 pt-1">
+                                <label class="flex items-center space-x-2 text-xs text-slate-700 cursor-pointer">
+                                    <input type="checkbox" id="chk-distortion" onchange="updateCanvasAndAnalyze()" class="rounded text-indigo-600 focus:ring-indigo-500">
+                                    <span>도형의 찌그러짐 / 변형 (기형/스트레스)</span>
+                                </label>
+                                <label class="flex items-center space-x-2 text-xs text-slate-700 cursor-pointer">
+                                    <input type="checkbox" id="chk-pyramid" onchange="updateCanvasAndAnalyze()" class="rounded text-indigo-600 focus:ring-indigo-500">
+                                    <span>피라미드 구조 / 탑 쌓기 (완벽주의/단계적 성취)</span>
+                                </label>
+                                <label class="flex items-center space-x-2 text-xs text-slate-700 cursor-pointer">
+                                    <input type="checkbox" id="chk-overlay" onchange="updateCanvasAndAnalyze()" class="rounded text-indigo-600 focus:ring-indigo-500">
+                                    <span>도형 간의 포개짐/인터락 (관계의 밀착 및 복잡성)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button onclick="runDiagnosticAnalysis()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md transition flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>2급 종합 임상 진단 실행</span>
+                        </button>
+                    </div>
+
+                    <!-- VISUAL CANVAS & DIAGNOSIS OUTPUT -->
+                    <div class="xl:col-span-7 space-y-6">
+                        <!-- Canvas View -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-bold text-slate-800 text-sm flex items-center">
+                                    <i class="fa-solid fa-file-lines text-amber-500 mr-2"></i> 검사지 시각화 프레임 (4분면)
+                                </h3>
+                                <span class="text-[11px] bg-slate-100 text-slate-600 px-2 py-1 rounded">가상 내담자 용지 배치</span>
+                            </div>
+
+                            <div class="relative w-full aspect-[4/3] bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl overflow-hidden flex items-center justify-center" id="canvas-container">
+                                <!-- Quadrant Grid Lines -->
+                                <div class="absolute inset-0 grid grid-cols-2 grid-rows-2 pointer-events-none border-slate-200">
+                                    <div class="border-r border-b border-slate-200/80 p-2 text-[10px] text-slate-400 font-bold">1분면 (과거/원인)</div>
+                                    <div class="border-b border-slate-200/80 p-2 text-[10px] text-slate-400 font-bold text-right">2분면 (미래/목표)</div>
+                                    <div class="border-r border-slate-200/80 p-2 text-[10px] text-slate-400 font-bold flex items-end">3분면 (무의식/불안)</div>
+                                    <div class="p-2 text-[10px] text-slate-400 font-bold flex items-end justify-end">4분면 (현실/물질)</div>
+                                </div>
+
+                                <!-- Dynamic SVG Drawing Render -->
+                                <svg id="diagnostic-svg" class="w-full h-full relative z-10" viewBox="0 0 400 300">
+                                    <!-- Dynamic content will be injected by JavaScript -->
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- DIAGNOSIS RESULT DISPLAY -->
+                        <div id="diagnosis-result-card" class="bg-white p-6 rounded-2xl border border-indigo-100 shadow-sm space-y-4">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                                <div>
+                                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-wide">2급 임상 해석 결과</span>
+                                    <h3 id="res-title" class="text-lg font-extrabold text-slate-900">도형을 선택하고 진단을 실행하세요</h3>
+                                </div>
+                                <span id="res-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">대기 중</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+                                    <h4 class="font-bold text-indigo-900 mb-1 flex items-center">
+                                        <i class="fa-solid fa-user text-indigo-500 mr-1.5"></i> 선호 기질 및 기본 성격
+                                    </h4>
+                                    <p id="res-personality" class="text-slate-600 leading-relaxed">1순위 도형에 따른 내담자의 선천적 성격 기질 및 대인관계 행동 양식이 표시됩니다.</p>
+                                </div>
+
+                                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+                                    <h4 class="font-bold text-amber-900 mb-1 flex items-center">
+                                        <i class="fa-solid fa-chart-line text-amber-500 mr-1.5"></i> 위치 및 크기 심리적 의미
+                                    </h4>
+                                    <p id="res-placement" class="text-slate-600 leading-relaxed">4분면 상의 배치 위치와 도형의 크기가 상징하는 자아 공간 및 욕구가 분석됩니다.</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-rose-50/60 p-4 rounded-xl border border-rose-100 text-xs space-y-1">
+                                <h4 class="font-bold text-rose-900 flex items-center">
+                                    <i class="fa-solid fa-triangle-exclamation text-rose-500 mr-1.5"></i> 현재 스트레스 및 특수 패턴 진단
+                                </h4>
+                                <p id="res-stress" class="text-rose-800 leading-relaxed">중복도형, 기형변형, 특수기호 등에 따른 현재의 심리적 왜곡 및 에너지가 분석됩니다.</p>
+                            </div>
+
+                            <div class="bg-indigo-900 text-indigo-100 p-4 rounded-xl text-xs space-y-1">
+                                <h4 class="font-bold text-amber-300 flex items-center">
+                                    <i class="fa-solid fa-comments text-amber-400 mr-1.5"></i> 2급 상담사를 위한 개입 방향 & 처방
+                                </h4>
+                                <p id="res-advice" class="text-indigo-200 leading-relaxed">상담 현장에서 사용할 수 있는 구체적인 질문 전략 및 코칭 팁을 제공합니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: THEORY STUDY GUIDE -->
+            <section id="tab-theory" class="tab-content hidden space-y-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <span class="text-xs font-bold text-amber-600">한국형 도형심리상담사 2급 핵심 이론</span>
+                            <h2 class="text-xl font-bold text-slate-900">4대 기본 도형 기질론 및 배치 분석학</h2>
+                        </div>
+                        <i class="fa-solid fa-graduation-cap text-3xl text-amber-400"></i>
+                    </div>
+
+                    <!-- Shape Navigation Cards -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                        <button onclick="showTheoryDetail('circle')" class="p-4 rounded-xl border border-rose-200 bg-rose-50/50 hover:bg-rose-100/50 text-left transition">
+                            <i class="fa-regular fa-circle text-rose-500 text-2xl mb-2"></i>
+                            <h4 class="font-bold text-sm text-slate-800">동그라미 (○)</h4>
+                            <p class="text-[11px] text-slate-500">관계형 · 감성형</p>
+                        </button>
+                        <button onclick="showTheoryDetail('triangle')" class="p-4 rounded-xl border border-amber-200 bg-amber-50/50 hover:bg-amber-100/50 text-left transition">
+                            <i class="fa-solid fa-play -rotate-90 text-amber-500 text-2xl mb-2"></i>
+                            <h4 class="font-bold text-sm text-slate-800">세모 (△)</h4>
+                            <p class="text-[11px] text-slate-500">주도형 · 목표형</p>
+                        </button>
+                        <button onclick="showTheoryDetail('square')" class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/50 hover:bg-emerald-100/50 text-left transition">
+                            <i class="fa-regular fa-square text-emerald-500 text-2xl mb-2"></i>
+                            <h4 class="font-bold text-sm text-slate-800">네모 (□)</h4>
+                            <p class="text-[11px] text-slate-500">원칙형 · 안정형</p>
+                        </button>
+                        <button onclick="showTheoryDetail('spiral')" class="p-4 rounded-xl border border-indigo-200 bg-indigo-50/50 hover:bg-indigo-100/50 text-left transition">
+                            <i class="fa-solid fa-wave-square text-indigo-500 text-2xl mb-2"></i>
+                            <h4 class="font-bold text-sm text-slate-800">에스 (S)</h4>
+                            <p class="text-[11px] text-slate-500">창의형 · 변화형</p>
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Theory Detail Box -->
+                    <div id="theory-detail-content" class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <!-- Placement Theory Grid -->
+                    <div class="mt-8 pt-6 border-t border-slate-200 space-y-4">
+                        <h3 class="font-bold text-slate-800 text-base">📌 용지 4분면 위치에 따른 심리 해석</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                            <div class="bg-indigo-50/50 p-4 rounded-xl border border-indigo-100">
+                                <span class="font-bold text-indigo-700 block mb-1">제 1분면 (좌측 상단)</span>
+                                <p class="text-slate-600 leading-relaxed">과거, 유년기 경험, 원초적 원인, 부모 및 가족의 영향, 내면화된 옛 기억의 자리를 상징합니다.</p>
+                            </div>
+                            <div class="bg-indigo-50/50 p-4 rounded-xl border border-indigo-100">
+                                <span class="font-bold text-indigo-700 block mb-1">제 2분면 (우측 상단)</span>
+                                <p class="text-slate-600 leading-relaxed">미래 지향성, 이상, 꿈, 지적 욕구, 자아실현 및 신념과 성취를 지향하는 자리입니다.</p>
+                            </div>
+                            <div class="bg-indigo-50/50 p-4 rounded-xl border border-indigo-100">
+                                <span class="font-bold text-indigo-700 block mb-1">제 3분면 (좌측 하단)</span>
+                                <p class="text-slate-600 leading-relaxed">무의식, 억압된 열등감, 불안, 심리적 갈등, 현실에서 오는 스트레스와 우울감을 나타냅니다.</p>
+                            </div>
+                            <div class="bg-indigo-50/50 p-4 rounded-xl border border-indigo-100">
+                                <span class="font-bold text-indigo-700 block mb-1">제 4분면 (우측 하단)</span>
+                                <p class="text-slate-600 leading-relaxed">현실적 삶, 물질적 욕구, 경제성, 직업적 성과 및 실질적인 목표 달성 의지를 의미합니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: CERTIFICATION EXAM QUIZ -->
+            <section id="tab-quiz" class="tab-content hidden space-y-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <span class="text-xs font-bold text-emerald-600">한국형 도형심리상담사 2급 평가</span>
+                            <h2 class="text-xl font-bold text-slate-900">자격검정 실전 대비 모의고사</h2>
+                        </div>
+                        <div class="text-right">
+                            <span id="quiz-score" class="text-sm font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">점수: 0 / 5</span>
+                        </div>
+                    </div>
+
+                    <div id="quiz-container" class="space-y-6">
+                        <!-- Dynamic Quiz Questions Injected Here -->
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex justify-between items-center">
+                        <button onclick="resetQuiz()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> 문제 다시 풀기
+                        </button>
+                        <span class="text-xs text-slate-400">2급 자격시험 출제기준 100% 반영</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: FLASHCARDS -->
+            <section id="tab-cards" class="tab-content hidden space-y-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="mb-4">
+                        <span class="text-xs font-bold text-rose-600">암기 효율 극대화</span>
+                        <h2 class="text-xl font-bold text-slate-900">도형심리 2급 핵심 용어 플래시카드</h2>
+                        <p class="text-xs text-slate-500">카드를 클릭하면 뒷면의 상세 임상 의미 및 해석법이 뒤집힙니다.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4" id="flashcard-grid">
+                        <!-- Dynamic Flashcards -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: CASE STUDIES -->
+            <section id="tab-cases" class="tab-content hidden space-y-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="mb-4">
+                        <span class="text-xs font-bold text-indigo-600">임상 수련 파트</span>
+                        <h2 class="text-xl font-bold text-slate-900">실전 상담 사례 및 진단 가이드</h2>
+                        <p class="text-xs text-slate-500">실제 현장에서 가장 자주 접하는 내담자 사례 유형 분석입니다.</p>
+                    </div>
+
+                    <div class="space-y-4" id="case-studies-container">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: AI COUNSELING ASSISTANT -->
+            <section id="tab-ai" class="tab-content hidden space-y-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center font-bold text-xl">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900">AI 도형심리 수련 조교 (Gemini 기반)</h2>
+                            <p class="text-xs text-slate-500">복잡한 내담자의 도형 구성이나 특이 패턴을 질문하여 전문 수련 조언을 받으세요.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                        <label class="block text-xs font-bold text-slate-700">도형 구성 및 내담자 호소 문제 작성</label>
+                        <textarea id="ai-prompt-input" rows="3" class="w-full text-xs p-3 rounded-lg border border-slate-200 focus:ring-2 focus:ring-purple-500 focus:outline-none" placeholder="예: 1순위 세모(2분면 크기 큼, 3회 중복), 2순위 동그라미(찌그러짐), 내담자는 최근 번아웃과 대인관계 갈등을 호소함. 심리적 상태와 상담 개입 전략을 알려주세요."></textarea>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-[11px] text-slate-400">Gemini Flash 모델 연동</span>
+                            <button onclick="askAIAssistant()" id="btn-ask-ai" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-lg text-xs transition flex items-center space-x-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>AI 임상 해석 요청</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- AI Response Area -->
+                    <div id="ai-response-box" class="hidden bg-purple-50/60 p-5 rounded-xl border border-purple-100 text-xs text-slate-800 leading-relaxed whitespace-pre-wrap">
+                        <!-- Injected AI Analysis -->
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // State for preferences
+        let shapePreferences = []; // Array of shape keys in rank order
+        const SHAPES = {
+            CIRCLE: { name: '동그라미', icon: 'fa-regular fa-circle', color: '#EF4444', trait: '감성 / 관계형' },
+            TRIANGLE: { name: '세모', icon: 'fa-solid fa-play -rotate-90', color: '#F59E0B', trait: '주도 / 목표형' },
+            SQUARE: { name: '네모', icon: 'fa-regular fa-square', color: '#10B981', trait: '원칙 / 안정형' },
+            SPIRAL: { name: '에스(S)', icon: 'fa-solid fa-wave-square', color: '#6366F1', trait: '창의 / 변화형' }
+        };
+
+        // --- TAB SWITCHING LOGIC ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-50', 'text-indigo-700', 'font-semibold');
+                btn.classList.add('text-slate-600');
+            });
+
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-indigo-50', 'text-indigo-700', 'font-semibold');
+                activeBtn.classList.remove('text-slate-600');
+            }
+        }
+
+        // --- PREFERENCE SELECTION ---
+        function selectShapePreference(shapeKey) {
+            const index = shapePreferences.indexOf(shapeKey);
+            if (index > -1) {
+                // If already selected, do nothing or user can reset
+                return;
+            }
+            if (shapePreferences.length >= 4) return;
+
+            shapePreferences.push(shapeKey);
+            updatePreferenceUI();
+            updateCanvasAndAnalyze();
+        }
+
+        function resetShapePreferences() {
+            shapePreferences = [];
+            updatePreferenceUI();
+            updateCanvasAndAnalyze();
+        }
+
+        function updatePreferenceUI() {
+            Object.keys(SHAPES).forEach(key => {
+                const badge = document.getElementById(`rank-badge-${key}`);
+                const btn = document.getElementById(`shape-btn-${key}`);
+                const rank = shapePreferences.indexOf(key);
+
+                if (rank > -1) {
+                    badge.innerText = `${rank + 1}순위`;
+                    badge.className = "text-[10px] bg-indigo-600 text-white font-bold px-1.5 py-0.5 rounded-full mt-1";
+                    btn.classList.add('ring-2', 'ring-indigo-500', 'bg-indigo-50');
+                } else {
+                    badge.innerText = "미선택";
+                    badge.className = "text-[10px] bg-slate-200 text-slate-600 px-1.5 py-0.5 rounded-full mt-1";
+                    btn.classList.remove('ring-2', 'ring-indigo-500', 'bg-indigo-50');
+                }
+            });
+        }
+
+        // --- CANVAS SVG RENDER & ANALYSIS ---
+        function updateCanvasAndAnalyze() {
+            const svg = document.getElementById('diagnostic-svg');
+            svg.innerHTML = ''; // clear
+
+            if (shapePreferences.length === 0) {
+                svg.innerHTML = `<text x="200" y="150" text-anchor="middle" fill="#94a3b8" font-size="14">왼쪽에서 도형 순위를 선택하세요</text>`;
+                return;
+            }
+
+            const primaryKey = shapePreferences[0];
+            const quadrant = document.getElementById('select-quadrant').value;
+            const size = document.getElementById('select-shape-size').value;
+            const repeat = document.getElementById('select-repeat').value;
+            const isDistorted = document.getElementById('chk-distortion').checked;
+            const isPyramid = document.getElementById('chk-pyramid').checked;
+            const isOverlay = document.getElementById('chk-overlay').checked;
+
+            // Calculate center coordinates based on quadrant
+            let cx = 200, cy = 150;
+            if (quadrant === 'TOP_LEFT') { cx = 100; cy = 75; }
+            else if (quadrant === 'TOP_RIGHT') { cx = 300; cy = 75; }
+            else if (quadrant === 'BOTTOM_LEFT') { cx = 100; cy = 225; }
+            else if (quadrant === 'BOTTOM_RIGHT') { cx = 300; cy = 225; }
+
+            // Determine scale
+            let scale = 1.0;
+            if (size === 'LARGE') scale = 1.6;
+            if (size === 'SMALL') scale = 0.55;
+
+            const primaryColor = SHAPES[primaryKey].color;
+
+            // Render primary shape(s)
+            let count = (repeat === 'MANY') ? 4 : parseInt(repeat);
+
+            for (let i = 0; i < count; i++) {
+                let offsetX = cx + (isPyramid ? 0 : (i * 20 - (count - 1) * 10));
+                let offsetY = cy - (isPyramid ? i * 25 : 0);
+
+                let shapeNode = renderSVGShape(primaryKey, offsetX, offsetY, scale, primaryColor, isDistorted);
+                svg.appendChild(shapeNode);
+            }
+
+            // Render secondary shapes in remaining spaces
+            let secondaryKeys = shapePreferences.slice(1);
+            secondaryKeys.forEach((secKey, idx) => {
+                let secX = cx + (idx + 1) * 45 * (idx % 2 === 0 ? 1 : -1);
+                let secY = cy + (idx % 2 === 0 ? 35 : -35);
+                if (secX < 30) secX = 50; if (secX > 370) secX = 350;
+                if (secY < 30) secY = 50; if (secY > 270) secY = 250;
+
+                let secNode = renderSVGShape(secKey, secX, secY, 0.6, SHAPES[secKey].color, false);
+                svg.appendChild(secNode);
+            });
+        }
+
+        function renderSVGShape(key, cx, cy, scale, strokeColor, distorted) {
+            const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            let path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('stroke', strokeColor);
+            path.setAttribute('stroke-width', '3');
+            path.setAttribute('fill', strokeColor + '20'); // transparent fill
+
+            const r = 30 * scale;
+
+            if (key === 'CIRCLE') {
+                if (distorted) {
+                    path.setAttribute('d', `M ${cx-r} ${cy} Q ${cx} ${cy-r-15} ${cx+r+10} ${cy} Q ${cx+5} ${cy+r+10} ${cx-r} ${cy}`);
+                } else {
+                    path = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    path.setAttribute('cx', cx); path.setAttribute('cy', cy); path.setAttribute('r', r);
+                    path.setAttribute('stroke', strokeColor); path.setAttribute('stroke-width', '3'); path.setAttribute('fill', strokeColor + '20');
+                }
+            } else if (key === 'TRIANGLE') {
+                let p1 = `${cx},${cy - r}`;
+                let p2 = `${cx - r},${cy + r}`;
+                let p3 = `${cx + r},${cy + r}`;
+                if (distorted) p1 = `${cx + 15},${cy - r - 10}`;
+                path.setAttribute('d', `M ${p1} L ${p2} L ${p3} Z`);
+            } else if (key === 'SQUARE') {
+                let half = r * 0.85;
+                if (distorted) {
+                    path.setAttribute('d', `M ${cx-half} ${cy-half+5} L ${cx+half+10} ${cy-half-5} L ${cx+half-5} ${cy+half} L ${cx-half-10} ${cy+half-5} Z`);
+                } else {
+                    path.setAttribute('d', `M ${cx-half} ${cy-half} L ${cx+half} ${cy-half} L ${cx+half} ${cy+half} L ${cx-half} ${cy+half} Z`);
+                }
+            } else if (key === 'SPIRAL') {
+                path.setAttribute('d', `M ${cx-r} ${cy-r/2} Q ${cx-r/2} ${cy-r*1.2} ${cx} ${cy} T ${cx+r} ${cy+r/2}`);
+                path.setAttribute('fill', 'none');
+            }
+
+            g.appendChild(path);
+            return g;
+        }
+
+        // --- DIAGNOSIS CLINICAL HEURISTIC LOGIC ---
+        function runDiagnosticAnalysis() {
+            if (shapePreferences.length === 0) {
+                alert("도형 선호 순위를 1개 이상 선택해 주세요.");
+                return;
+            }
+
+            const p1 = shapePreferences[0];
+            const p2 = shapePreferences[1] || 'CIRCLE';
+            const quadrant = document.getElementById('select-quadrant').value;
+            const size = document.getElementById('select-shape-size').value;
+            const repeat = document.getElementById('select-repeat').value;
+            const isDistorted = document.getElementById('chk-distortion').checked;
+            const isPyramid = document.getElementById('chk-pyramid').checked;
+
+            const titleEl = document.getElementById('res-title');
+            const badgeEl = document.getElementById('res-badge');
+            const personalityEl = document.getElementById('res-personality');
+            const placementEl = document.getElementById('res-placement');
+            const stressEl = document.getElementById('res-stress');
+            const adviceEl = document.getElementById('res-advice');
+
+            titleEl.innerText = `${SHAPES[p1].name}(주도형) + ${SHAPES[p2].name} 보완 기질 진단`;
+            badgeEl.innerText = "분석 완료";
+            badgeEl.className = "px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
+
+            // Personality interpretation
+            let pText = "";
+            if (p1 === 'CIRCLE') {
+                pText = "【관계중심 · 감성형】 사람과의 따뜻한 관계와 공감을 최우선시합니다. 친화력이 뛰어나고 인정받고자 하는 욕구가 강하며, 갈등을 회피하려는 경향이 있습니다.";
+            } else if (p1 === 'TRIANGLE') {
+                pText = "【목표지향 · 주도형】 강한 리더십과 추진력을 가지며 승부욕이 강합니다. 명확한 목표 달성을 최우선으로 여기며 결단력이 뛰어나나 권위적으로 보일 수 있습니다.";
+            } else if (p1 === 'SQUARE') {
+                pText = "【원칙준수 · 안정형】 성실하고 꼼꼼하며 체계적인 절차와 규칙을 중시합니다. 리스크를 피하고 신중하나, 변화에 대한 저항이 크고 유연성이 다소 부족할 수 있습니다.";
+            } else if (p1 === 'SPIRAL') {
+                pText = "【창의혁신 · 변화형】 자유로운 영혼과 아이디어가 넘치며 차별화된 독창성을 추구합니다. 예술적 감수성이 풍부하나 정서적 기복이나 산만함이 나타날 수 있습니다.";
+            }
+            personalityEl.innerText = pText;
+
+            // Placement interpretation
+            let qText = "";
+            if (quadrant === 'CENTER') qText = "주 도형이 중앙에 위치하여 자아 존중감이 안정적이고 현재 자신에 대한 집중도가 높습니다.";
+            else if (quadrant === 'TOP_LEFT') qText = "제1분면(좌상) 배치는 과거의 상처, 성장과정에서의 부모 및 가족 관계의 이슈나 원초적 원인에 원인이 있음을 암시합니다.";
+            else if (quadrant === 'TOP_RIGHT') qText = "제2분면(우상) 배치는 미래에 대한 높은 지향성, 학구열, 이상주의적 목표 설정을 반영합니다.";
+            else if (quadrant === 'BOTTOM_LEFT') qText = "제3분면(좌하) 배치는 현재 무의식적 불안, 억압된 우울감, 또는 열등감 요소가 작용하고 있음을 나타냅니다.";
+            else if (quadrant === 'BOTTOM_RIGHT') qText = "제4분면(우하) 배치는 물질적 안정, 현실적인 경제적 목표 및 직업적 성과에 강하게 집중되어 있음을 의미합니다.";
+
+            if (size === 'LARGE') qText += " 또한, 도형의 크기가 매우 커 에너지가 과다하거나 자아 확장의 욕구가 강력함을 나타냅니다.";
+            if (size === 'SMALL') qText += " 또한, 도형의 크기가 작아 자신감이 위축되어 있고 에너지 소진 상태임을 뜻합니다.";
+            placementEl.innerText = qText;
+
+            // Stress interpretation
+            let sText = "";
+            if (repeat === 'MANY') sText += "[중복 폭발] 도형을 4회 이상 과도하게 기입하여 특정 욕구의 억압 및 극심한 스트레스/번아웃 상태를 나타냅니다. ";
+            if (isDistorted) sText += "[기형 변형] 도형의 변형이나 찌그러짐은 내면의 정서적 불안정, 분노, 혹은 관계상의 왜곡된 스트레스를 상징합니다. ";
+            if (isPyramid) sText += "[피라미드 구조] 탑 쌓기 형태는 완벽주의적 신념과 단계적 성취에 대한 집착적 스트레스를 보여줍니다. ";
+            if (!sText) sText = "현재 특별한 심리적 변형이나 과도한 정서적 왜곡 기호는 나타나지 않아 비교적 안정을 유지하고 있습니다.";
+            stressEl.innerText = sText;
+
+            // Advice interpretation
+            let aText = "";
+            if (p1 === 'CIRCLE') aText = "내담자에게 따뜻한 공감적 경청을 제공하되, 거절하지 못해 생기는 타인 중심적 스트레스를 관리하도록 '자기주장 훈련'을 코칭하세요.";
+            else if (p1 === 'TRIANGLE') aText = "결과 중심적 사고에서 벗어나 과정과 타인의 감정을 배려하도록 돕고, 고립감을 느끼지 않도록 수평적 소통법을 제안하세요.";
+            else if (p1 === 'SQUARE') aText = "불안감을 줄이기 위해 갑작스러운 변화보다는 예측 가능한 대안을 제공하고, 스스로에게 여유를 주는 융통성 훈련이 필요합니다.";
+            else if (p1 === 'SPIRAL') aText = "발산하는 독창적 아이디어를 구체적인 실행 계획으로 연결할 수 있는 구조화(체계화) 작업 및 정서적 안정을 유도하세요.";
+            adviceEl.innerText = aText;
+        }
+
+        // --- THEORY DETAIL VIEW ---
+        function showTheoryDetail(type) {
+            const box = document.getElementById('theory-detail-content');
+            if (type === 'circle') {
+                box.innerHTML = `
+                    <h3 class="font-bold text-rose-600 text-base mb-2"><i class="fa-regular fa-circle mr-2"></i>동그라미(○) - 감성 및 관계형 상세 분석</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                        <div class="bg-white p-3 rounded-lg border border-slate-200">
+                            <strong class="text-slate-800 block mb-1">성격 및 장점</strong>
+                            <p class="text-slate-600">친화력, 동정심, 공감능력 탁월. 사람을 아끼고 정이 많아 협동하는 환경에서 뛰어난 역량을 발휘함.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border border-slate-200">
+                            <strong class="text-slate-800 block mb-1">약점 및 단점</strong>
+                            <p class="text-slate-600">거절을 잘 못함, 감정 기복, 타인 시선에 지나치게 의존함, 유부유단하여 결정 장애를 겪을 수 있음.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border border-slate-200">
+                            <strong class="text-slate-800 block mb-1">추천 적성 직업</strong>
+                            <p class="text-slate-600">상담사, 교사, 사회복지사, 간호사, 고객만족(CS), 예술 분야.</p>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'triangle') {
+                box.innerHTML = `
+                    <h3 class="font-bold text-amber-600 text-base mb-2"><i class="fa-solid fa-play -rotate-90 mr-2"></i>세모(△) - 주도 및 목표형 상세 분석</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                        <div class="bg-white p-3 rounded-lg border border-slate-200">
+                            <strong class="text-slate-800 block mb-1">성격 및 장점</strong>
+                            <p class="text-slate-600">목표 지향, 결단력, 강한 리더십. 어려운 과제도 명확한 기획과 추진력으로 완수해냄.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border border-slate-200">
+                            <strong class="text-slate-800 block mb-1">약점 및 단점</strong>
+                            <p class="text-slate-600">자기 중심적, 타인 통제 성향, 성급함, 실패 시 높은 좌절감과 과도한 승부욕.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border border-slate-200">
+                            <strong class="text-slate-800 block mb-1">추천 적성 직업</strong>
+                            <p class="text-slate-600">경영자(CEO), 프로젝트 매니저(PM), 정치인, 영업 관리자, 군인/경찰.</p>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'square') {
+                box.innerHTML = `
+                    <h3 class="font-bold text-emerald-600 text-base mb-2"><i class="fa-regular fa-square mr-2"></i>네모(□) - 원칙 및 안정형 상세 분석</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                        <div class="bg-white p-3 rounded-lg border border-slate-200">
+                            <strong class="text-slate-800 block mb-1">성격 및 장점</strong>
+                            <p class="text-slate-600">성실함, 정직함, 규율 준수, 체계적 관리 능력. 조직에서 가장 신뢰할 수 있는 든든한 버팀목.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border border-slate-200">
+                            <strong class="text-slate-800 block mb-1">약점 및 단점</strong>
+                            <p class="text-slate-600">고집스러움, 변화 저항, 완벽주의로 인한 스트레스, 대인관계에서의 다소 딱딱함.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border border-slate-200">
+                            <strong class="text-slate-800 block mb-1">추천 적성 직업</strong>
+                            <p class="text-slate-600">회계사, 행정 공무원, 엔지니어, 품질관리(QC), 연구원.</p>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'spiral') {
+                box.innerHTML = `
+                    <h3 class="font-bold text-indigo-600 text-base mb-2"><i class="fa-solid fa-wave-square mr-2"></i>에스(S) - 창의 및 변화형 상세 분석</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                        <div class="bg-white p-3 rounded-lg border border-slate-200">
+                            <strong class="text-slate-800 block mb-1">성격 및 장점</strong>
+                            <p class="text-slate-600">창의성, 유연한 사고, 예술적 감각, 유머 감각. 틀에 얽매이지 않는 비전 제시.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border border-slate-200">
+                            <strong class="text-slate-800 block mb-1">약점 및 단점</strong>
+                            <p class="text-slate-600">주의 산만, 마무리 부족, 규칙이나 단체 생활에 답답함을 느낌, 정서적 기복.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border border-slate-200">
+                            <strong class="text-slate-800 block mb-1">추천 적성 직업</strong>
+                            <p class="text-slate-600">디자이너, 기획자, 작가, 마케팅 크리에이터, 연예 및 기획 분야.</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // --- QUIZ DATA & ENGINE ---
+        const QUIZ_DATA = [
+            {
+                q: "1. 한국형 도형심리검사에서 4대 기본 도형 중 '성실, 규율, 안정성'을 상징하는 도형은 무엇인가?",
+                options: ["동그라미(○)", "세모(△)", "네모(□)", "에스(S)"],
+                ans: 2,
+                exp: "네모(□)는 원칙, 규칙, 성실함, 안정성과 체계를 상징합니다."
+            },
+            {
+                q: "2. OMR 용지의 4분면 중 '과거의 상처, 부모 관계, 원초적 원인'을 나타내는 위치는?",
+                options: ["제 1분면 (좌측 상단)", "제 2분면 (우측 상단)", "제 3분면 (좌측 하단)", "제 4분면 (우측 하단)"],
+                ans: 0,
+                exp: "제1분면(좌측 상단)은 과거, 가정환경 및 원초적 문제의 원인을 상징합니다."
+            },
+            {
+                q: "3. 특정 도형을 4회 이상 과도하게 많이 그렸을 때(중복)의 심리적 의미로 옳은 것은?",
+                options: ["해당 욕구의 만족감", "해당 성향의 억압 및 욕구 불만/스트레스", "자아 존중감 상승", "창의적 에너지 가중"],
+                ans: 1,
+                exp: "도형의 과도한 중복은 해당 도형이 상징하는 영역에서의 스트레스, 억압, 또는 피로(번아웃) 상태를 나타냅니다."
+            },
+            {
+                q: "4. 동그라미(○)를 1순위로 선택한 내담자의 주된 대인관계 특성은?",
+                options: ["권위적 리더십 추구", "관계 중심적이고 타인의 인정과 공감을 중요시함", "체계와 법규 준수", "독립적이고 혼자 일하기를 원함"],
+                ans: 1,
+                exp: "동그라미는 관계형/감성형으로 사람 간의 정과 공감, 인정을 중요하게 생각합니다."
+            },
+            {
+                q: "5. 도형이 일직선 형태로 위로 쌓여 올라간 '피라미드' 형태가 상징하는 것은?",
+                options: ["현실 도피", "단계적 성취 집착 및 완벽주의적 신념", "정서적 유연성", "열등감 상쇄"],
+                ans: 1,
+                exp: "피라미드 탑 쌓기는 목표를 차곡차곡 완벽히 성취하려는 완벽주의 신념과 스트레스를 상징합니다."
+            }
+        ];
+
+        let quizUserAnswers = Array(QUIZ_DATA.length).fill(null);
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            QUIZ_DATA.forEach((item, qIdx) => {
+                const card = document.createElement('div');
+                card.className = "p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-3";
+
+                let optionsHtml = item.options.map((opt, oIdx) => `
+                    <label class="flex items-center space-x-2 text-xs text-slate-700 bg-white p-2.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-indigo-50">
+                        <input type="radio" name="quiz-${qIdx}" value="${oIdx}" onchange="answerQuiz(${qIdx}, ${oIdx})" ${quizUserAnswers[qIdx] === oIdx ? 'checked' : ''} class="text-indigo-600 focus:ring-indigo-500">
+                        <span>${opt}</span>
+                    </label>
+                `).join('');
+
+                let feedbackHtml = '';
+                if (quizUserAnswers[qIdx] !== null) {
+                    const isCorrect = quizUserAnswers[qIdx] === item.ans;
+                    feedbackHtml = `
+                        <div class="mt-2 p-2.5 rounded-lg text-xs font-medium ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                            ${isCorrect ? '✅ 정답입니다!' : '❌ 오답입니다.'} ${item.exp}
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <h4 class="font-bold text-xs text-slate-800">${item.q}</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optionsHtml}</div>
+                    ${feedbackHtml}
+                `;
+                container.appendChild(card);
+            });
+
+            updateQuizScore();
+        }
+
+        function answerQuiz(qIdx, oIdx) {
+            quizUserAnswers[qIdx] = oIdx;
+            renderQuiz();
+        }
+
+        function updateQuizScore() {
+            let score = 0;
+            quizUserAnswers.forEach((ans, idx) => {
+                if (ans === QUIZ_DATA[idx].ans) score++;
+            });
+            document.getElementById('quiz-score').innerText = `점수: ${score} / ${QUIZ_DATA.length}`;
+        }
+
+        function resetQuiz() {
+            quizUserAnswers = Array(QUIZ_DATA.length).fill(null);
+            renderQuiz();
+        }
+
+        // --- FLASHCARDS LOGIC ---
+        const FLASHCARDS = [
+            { term: "열등 도형", def: "4순위로 선택된 도형으로 내담자가 현재 가장 취약하거나 보완이 필요한 심리 영역" },
+            { term: "중복 도형", def: "동일 도형을 여러 번 그리는 현상으로 과도한 에너지 투입 및 스트레스 지표" },
+            { term: "기형 변형", def: "도형 모양이 매끄럽지 않고 찌그러진 상태. 내면의 불안정 및 왜곡된 갈등 반영" },
+            { term: "1분면 (좌상)", def: "과거, 유년기 환경, 원초적 원인, 부모와의 심리적 유대 관계" },
+            { term: "피라미드형", def: "도형을 수직으로 차곡차곡 쌓는 모양. 완벽주의, 단계적 성취 집착" },
+            { term: "몰림 현상", def: "도형이 용지 한쪽에 치우친 형태. 심리적 불균형 및 특정 영역 집중 스트레스" }
+        ];
+
+        function renderFlashcards() {
+            const grid = document.getElementById('flashcard-grid');
+            grid.innerHTML = '';
+
+            FLASHCARDS.forEach(card => {
+                const el = document.createElement('div');
+                el.className = "h-36 p-4 rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 shadow-sm flex flex-col justify-between cursor-pointer transition hover:shadow-md";
+                el.onclick = function() {
+                    const termEl = this.querySelector('.card-term');
+                    const defEl = this.querySelector('.card-def');
+                    termEl.classList.toggle('hidden');
+                    defEl.classList.toggle('hidden');
+                };
+
+                el.innerHTML = `
+                    <span class="text-[10px] font-bold text-indigo-500 uppercase">클릭하여 뒤집기</span>
+                    <div class="card-term font-extrabold text-base text-slate-800 my-auto text-center">${card.term}</div>
+                    <div class="card-def hidden text-xs text-slate-600 leading-relaxed my-auto">${card.def}</div>
+                    <span class="text-[10px] text-slate-400 text-right">한국형 도형심리 2급 용어</span>
+                `;
+                grid.appendChild(el);
+            });
+        }
+
+        // --- CASE STUDIES ---
+        const CASES = [
+            {
+                title: "사례 1: 직장 내 번아웃을 겪는 30대 사무직 내담자",
+                shapes: "1순위: 네모(□) - 3분면 위치, 4회 중복 / 4순위: 에스(S)",
+                analysis: "네모형의 성실함과 원칙 준수가 과도하여 스스로를 억압. 3분면 위치와 중복 현상은 조직 내 스트레스와 우울감을 나타냄. 창의적 에너지가 고갈된 상태.",
+                solution: "업무의 완벽주의 부담을 줄이고, 자발적인 휴식과 유연성을 기르는 힐링 코칭 적용."
+            },
+            {
+                title: "사례 2: 진로 갈등을 겪는 대학생 내담자",
+                shapes: "1순위: 세모(△) - 2분면 크기 매우 큼, 피라미드 쌓기 / 4순위: 동그라미(○)",
+                analysis: "목표 달성 및 성취 욕구가 매우 높으나 타인과의 관계적 교감(동그라미 열등) 부족. 피라미드 구조는 성과에 대한 신박한 완벽주의 압박을 보임.",
+                solution: "성과 위주 평가에서 벗어나 대인관계 완화 및 공감 능력 보완을 위한 상담 개입."
+            }
+        ];
+
+        function renderCases() {
+            const container = document.getElementById('case-studies-container');
+            container.innerHTML = '';
+
+            CASES.forEach(c => {
+                const box = document.createElement('div');
+                box.className = "p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2 text-xs";
+                box.innerHTML = `
+                    <h4 class="font-bold text-sm text-indigo-900">${c.title}</h4>
+                    <p class="text-indigo-600 font-semibold">도형 배치: ${c.shapes}</p>
+                    <p class="text-slate-700"><strong>임상 해석:</strong> ${c.analysis}</p>
+                    <p class="text-emerald-800 bg-emerald-50 p-2 rounded border border-emerald-100"><strong>상담 개입:</strong> ${c.solution}</p>
+                `;
+                container.appendChild(box);
+            });
+        }
+
+        // --- GEMINI AI ASSISTANT CALL ---
+        async function askAIAssistant() {
+            const input = document.getElementById('ai-prompt-input').value.trim();
+            if (!input) {
+                alert("내담자의 도형 구성 정보를 입력해주세요.");
+                return;
+            }
+
+            const btn = document.getElementById('btn-ask-ai');
+            const resBox = document.getElementById('ai-response-box');
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> 해석 분석 중...`;
+            resBox.classList.remove('hidden');
+            resBox.innerText = "Gemini AI가 한국형 도형심리 2급 기준에 따라 분석을 수행하고 있습니다...";
+
+            const systemPrompt = "당신은 한국형 도형심리상담사 2급 전문 수련 지도교수입니다. 내담자의 도형 구성(동그라미, 세모, 네모, 에스 순위 및 위치/변형) 정보를 바탕으로 2급 수준의 명확한 성격 기질, 스트레스 원인, 및 실전 상담 개입 질문을 친절히 답변하세요.";
+            const apiKey = ""; // Canvas runtime default key
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: input }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] }
+                    })
+                });
+
+                const result = await response.json();
+                const text = result.candidates?.[0]?.content?.parts?.[0]?.text || "해석 결과를 가져오지 못했습니다. 다시 시도해 주세요.";
+                resBox.innerText = text;
+            } catch (err) {
+                resBox.innerText = "오류가 발생했습니다: " + err.message;
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-paper-plane mr-1"></i> AI 임상 해석 요청`;
+            }
+        }
+
+        // --- REPORT PRINT EXPORT ---
+        function exportFullReport() {
+            window.print();
+        }
+
+        // --- INITIALIZATION ON LOAD ---
+        window.onload = function() {
+            showTheoryDetail('circle');
+            renderQuiz();
+            renderFlashcards();
+            renderCases();
+            updateCanvasAndAnalyze();
+        };
+    </script>
+</body>
+</html>
